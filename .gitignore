@@ -23,3 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 gitzen.config.json
+
+# private local resume (contains personal phone number)
+docs/resume.html

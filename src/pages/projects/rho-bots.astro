@@ -1,0 +1,165 @@
+---
+import Layout from "@/src/layouts/Layout.astro";
+import Header from "@/src/components/Header.astro";
+import Footer from "@/src/components/Footer.astro";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ExternalLink from "@lucide/astro/icons/external-link";
+
+const nav = [
+  { path: `/#projects`, text: "Projects" },
+  { path: `/#experience`, text: "Experience" },
+  { path: `/#skills`, text: "Skills" },
+  { path: `/#contact`, text: "Contact" },
+];
+
+const footerContent = {
+  id: "contact",
+  status: "Open for collaboration & hire",
+  email_url: "mailto:sasheem.snell@gmail.com",
+  github_url: "https://github.com/sasheem",
+  linkedin_url: "https://linkedin.com/in/sasheem",
+};
+---
+
+<Layout
+  title="Rho Bots: Multi-Tenant SaaS & OCR Analytics Platform"
+  description="Production Next.js, TypeScript, Supabase, Stripe, and Python OCR SaaS platform serving 200+ users across 10+ paying teams."
+>
+  <Header nav={nav} />
+
+  <main class="w-full flex flex-col gap-12 px-4 pb-16 pt-8">
+    <div class="flex flex-col gap-4">
+      <a href="/#projects" class="flex items-center gap-2 text-sm opacity-50 hover:opacity-100 transition-opacity w-fit">
+        <ArrowLeft class="h-4 w-4" /> Back to Projects
+      </a>
+      <h1 class="text-4xl font-bold">Rho Bots LLC</h1>
+      <p class="text-primary font-semibold text-base">
+        Multi-Tenant SaaS Web Platform &amp; Computer Vision Discord Bots
+      </p>
+      <div class="flex flex-wrap gap-6 pt-1">
+        <a
+          href="https://rhobots.gg/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 text-primary font-semibold hover:underline w-fit"
+        >
+          Marketing &amp; Pricing Site <ExternalLink class="h-4 w-4" />
+        </a>
+        <a
+          href="https://app.rhobots.gg/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 text-primary font-semibold hover:underline w-fit"
+        >
+          Web Dashboard <ExternalLink class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="border border-border/60 bg-secondary/20 rounded-md p-4">
+        <p class="text-2xl font-bold text-primary">10+</p>
+        <p class="text-xs uppercase opacity-70 mt-1">Paying Teams</p>
+      </div>
+      <div class="border border-border/60 bg-secondary/20 rounded-md p-4">
+        <p class="text-2xl font-bold text-primary">200+</p>
+        <p class="text-xs uppercase opacity-70 mt-1">Authenticated Web Users</p>
+      </div>
+      <div class="border border-border/60 bg-secondary/20 rounded-md p-4">
+        <p class="text-2xl font-bold text-primary">500+</p>
+        <p class="text-xs uppercase opacity-70 mt-1">Automated Web App Tests</p>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <h2 class="text-xl font-bold opacity-70 uppercase tracking-wider">The Problem</h2>
+        <p class="opacity-90 leading-relaxed">
+          Large-scale competitive mobile gaming teams (up to 151 keeps per alliance and coalitions reaching 1,000+ accounts) rely on coordinated strategy across players who frequently manage multiple accounts. Previously, leadership tracked stats and ownership through clunky Google Forms and manual spreadsheets, resulting in stale data, transcription errors, and hours of weekly administrative overhead.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <h2 class="text-xl font-bold opacity-70 uppercase tracking-wider">The Solution</h2>
+        <p class="opacity-90 leading-relaxed">
+          I founded <strong>Rho Bots LLC</strong> and architected a unified <strong>4-service SaaS ecosystem</strong> combining a public pricing &amp; documentation site, a real-time <strong>Next.js &amp; Supabase</strong> web dashboard, and two production Python Discord bots. Players upload in-game screenshots in Discord; the bots extract multi-language stats via <strong>Google Cloud Vision API</strong>, validate and store them in Supabase, and stream updates directly into an interactive, role-gated web interface.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <h2 class="text-xl font-bold opacity-70 uppercase tracking-wider">System Architecture (4 Core Services)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-border/60 bg-secondary/20 rounded-md p-4 flex flex-col gap-2">
+            <span class="text-xs uppercase font-bold text-primary tracking-wider">01 &bull; Storefront &amp; Docs</span>
+            <h3 class="font-bold text-base">Static Pricing &amp; Marketing Site</h3>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Public landing page and pricing hub at <code>rhobots.gg</code> showcasing subscription tiers, feature comparisons, onboarding flows, and product documentation.
+            </p>
+          </div>
+
+          <div class="border border-border/60 bg-secondary/20 rounded-md p-4 flex flex-col gap-2">
+            <span class="text-xs uppercase font-bold text-primary tracking-wider">02 &bull; Real-Time SaaS App</span>
+            <h3 class="font-bold text-base">Web Dashboard</h3>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Next.js 16, React 19, TypeScript, Supabase, and Stripe web app at <code>app.rhobots.gg</code> featuring Discord OAuth RBAC, a collaborative roster builder with live presence, coalition privacy workflows, and analytical dashboards.
+            </p>
+          </div>
+
+          <div class="border border-border/60 bg-secondary/20 rounded-md p-4 flex flex-col gap-2">
+            <span class="text-xs uppercase font-bold text-primary tracking-wider">03 &bull; Full-Suite Bot</span>
+            <h3 class="font-bold text-base">Logistics Bot V3</h3>
+            <p class="text-sm opacity-80 leading-relaxed">
+              All-in-one Python Discord bot (<code>interactions.py</code>) combining automated OCR stat tracking with full roster management, keep/alt registration, co-ownership permissions, event processing, and Supabase &amp; Google Sheets sync.
+            </p>
+          </div>
+
+          <div class="border border-border/60 bg-secondary/20 rounded-md p-4 flex flex-col gap-2">
+            <span class="text-xs uppercase font-bold text-primary tracking-wider">04 &bull; Focused Analytics Tier</span>
+            <h3 class="font-bold text-base">Stats Bot</h3>
+            <p class="text-sm opacity-80 leading-relaxed">
+              Streamlined Python Discord bot for teams that only need stat tracking without roster management, using <strong>Google Cloud Vision API</strong> and Pillow to parse multi-language screenshots for leaderboards, milestone growth, and validation workflows.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <h2 class="text-xl font-bold opacity-70 uppercase tracking-wider">Key Engineering Highlights</h2>
+        <ul class="list-disc list-inside space-y-3 opacity-90">
+          <li><strong>Computer Vision OCR Pipeline:</strong> Built Python bots using Pillow and Google Cloud Vision API to parse numerical stats and percentages from multi-language screenshots, complete with fuzzy matching (<code>rapidfuzz</code>) and admin audit workflows.</li>
+          <li><strong>Real-Time Collaborative Roster Builder:</strong> Engineered a responsive Next.js &amp; React roster studio with live collaborator presence, automated duplicate-assignment checks, snapshot history, and a mobile-first bottom dock for on-the-go leadership workflows.</li>
+          <li><strong>Discord OAuth &amp; Role-Based Access Control (RBAC):</strong> Authenticates users via Discord and dynamically verifies server roles to gate tabs, management actions, and cross-team coalition privacy agreements.</li>
+          <li><strong>Full Stripe SaaS Billing:</strong> Implemented Checkout, Webhooks, Customer Portal, subscription tier entitlements, usage quotas, slot transfers, and beta voucher handling.</li>
+          <li><strong>Analytical Dashboards &amp; Growth Tracking:</strong> Built team-wide statistical snapshots, milestone growth leaderboards, war-room availability/planning tools, and data export/purge controls powered by TanStack Query &amp; Table.</li>
+          <li><strong>Production Ops &amp; Quality:</strong> Automated deployments via GitHub Actions CI/CD to a Hetzner VPS (<code>systemd</code>), scheduled daily backups, and 500+ automated unit and UI tests across the web platform (plus 1,300+ Python bot tests).</li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <h2 class="text-xl font-bold opacity-70 uppercase tracking-wider">Tech Stack</h2>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-bold opacity-80">Web Application &amp; SaaS Platform</h3>
+          <ul class="list-disc list-inside space-y-1 opacity-90 text-sm">
+            <li><strong>Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4</strong></li>
+            <li><strong>Supabase (PostgreSQL, SSR Auth, Real-time)</strong></li>
+            <li><strong>TanStack React Query &amp; TanStack React Table</strong></li>
+            <li><strong>Stripe API</strong> (Checkout, Webhooks, Customer Portal, Entitlements)</li>
+            <li><strong>Discord OAuth2 &amp; REST API</strong></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h3 class="font-bold opacity-80">Bots, OCR &amp; Infrastructure</h3>
+          <ul class="list-disc list-inside space-y-1 opacity-90 text-sm">
+            <li><strong>Python 3, interactions.py, Pillow, rapidfuzz</strong></li>
+            <li><strong>Google Cloud Vision API</strong> for multi-language screenshot OCR</li>
+            <li><strong>Hetzner VPS, systemd, GitHub Actions CI/CD</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer {...footerContent} />
+</Layout>

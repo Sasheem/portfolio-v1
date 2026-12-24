@@ -16,25 +16,25 @@ const nav = [
 
 const heroProps = {
   name: "Sasheem Snell",
-  title: "Full Stack Developer | AI Engineer in Training",
-  p1: "I'm a Full Stack Developer specializing in responsive websites and cross-platform apps, currently transitioning into an AI Engineer role. I enjoy the challenge of taking a technical problem and building a simple, effective solution for it, whether that’s a management bot or a data-tracking tool.",
-  p2: "My recent focus has been at the intersection of AI and cloud infrastructure, where I'm refining my skills by engineering advanced data solutions and interactive projects within the gaming ecosystem.",
+  title: "Full Stack Software Engineer | React, Next.js, Python & Applied AI",
+  p1: "I’m a Full Stack Software Engineer with 5+ years of production experience building data-driven web applications, collaborative interfaces, and automated workflows. I care deeply about turning manual processes into fast, intuitive UI/UX.",
+  p2: "Most recently, I founded Rho Bots LLC, a multi-tenant SaaS platform serving 200+ users across 10+ paying teams. It combines a real-time Next.js and Supabase web app with Python bots powered by Google Cloud Vision OCR. I’m 3x AWS Certified in Cloud, AI, and Machine Learning, and focused on building meaningful, AI-powered software.",
 };
 
 const projects = [
   {
+    name: "Rho Bots: Multi-Tenant SaaS & OCR Analytics Platform",
+    description: "A full-stack SaaS platform (Next.js, TypeScript, Supabase, Stripe, and Python) featuring automated screenshot OCR, real-time collaborative roster management, Discord OAuth role-based access control, and analytical dashboards.",
+    link: "/projects/rho-bots",
+  },
+  {
     name: "Gear Stats Calculator",
-    description: "A comprehensive Web App built to analyze, scale, and compute complex game data formulas and generate insight using custom metrics.",
+    description: "A full-stack data analysis engine and web tool built with Python, Flask, Pandas, and OpenCV/Tesseract OCR to compute weighted equipment rankings, side-by-side loadout comparisons, and localized insights.",
     link: "/projects/gear-stats-calculator", 
   },
   {
-    name: "Logistics Bot",
-    description: "An advanced Discord Bot leveraging the Discord Interactions and Google Sheets APIs for automated data management and user productivity.",
-    link: "/projects/logistics", 
-  },
-  {
     name: "Tip Tracker",
-    description: "A mobile application designed to track user tips over intervals, featuring interactive UI elements and responsive scaling.",
+    description: "A cross-platform React Native mobile application designed to track and visualize earnings over customizable intervals, featuring responsive scaling and clean mobile UX.",
     link: "/projects/tip-tracker", 
   }
 ];
@@ -48,16 +48,16 @@ const experienceData = {
   title: "Experience",
   jobs: [
     {
-      period: "Aug 2021 — Present",
-      role: "Full Stack Web Developer",
-      company: "Florida State University",
-      description: "Manages WordPress multi-site environments by developing custom themes and responsive layouts using the WordPress REST API and ACF. Oversees site migrations to Red Hat Linux servers while maintaining project integrity through disciplined Git version control."
+      period: "Apr 2026 – Present",
+      role: "Founder & Lead Software Engineer",
+      company: "Rho Bots LLC",
+      description: "Built and launched a multi-tenant SaaS platform (Next.js, React, TypeScript, Supabase, Stripe) paired with two production Python Discord bots powered by Google Cloud Vision OCR. Grown to 10+ paying teams and 200+ authenticated web users by replacing manual spreadsheet workflows with real-time collaborative roster building, Discord OAuth role-based access control, and analytical dashboards."
     },
     {
-      period: "Sep 2019 — Present",
-      role: "Freelance Web Developer",
-      company: "Sasheem Dev LLC",
-      description: "Builds high-performance, responsive websites for various clients primarily using WordPress. Manages the full development lifecycle, from gathering initial requirements and design to final deployment and ongoing maintenance."
+      period: "Aug 2021 – Present",
+      role: "Full Stack Web Developer",
+      company: "Florida State University",
+      description: "Took ownership of an in-progress Drupal-to-WordPress multi-site migration, stabilizing custom post types, REST API integrations, and MySQL database connections across university departments. Manages Red Hat Enterprise Linux (RHEL) server migrations, automated GitHub CI/CD pipelines, WCAG accessibility audits, Google Analytics, and AI-assisted automation scripts."
     }
   ]
 };
@@ -72,28 +72,33 @@ const footerContent = {
 
 const skills = [
   // Languages
+  { title: "TypeScript", category: "Language" },
   { title: "JavaScript", category: "Language" },
   { title: "Python", category: "Language" },
-  { title: "PHP", category: "Language" },
   { title: "SQL", category: "Language" },
-  
-  // Frameworks & Libraries
-  { title: "React / React Native", category: "Framework" },
+
+  // Frontend & Mobile
+  { title: "React / Next.js", category: "Framework" },
+  { title: "React Native", category: "Mobile" },
+  { title: "Tailwind CSS", category: "Styling" },
+  { title: "TanStack Query & Table", category: "Data UI" },
+
+  // Backend, Data & AI
+  { title: "Supabase / PostgreSQL", category: "Database" },
   { title: "Node.js", category: "Runtime" },
-  { title: "Flask", category: "Framework" },
-  { title: "Tailwind CSS", category: "Library" },
-  
-  // Cloud & CMS
+  { title: "Flask", category: "Backend" },
+  { title: "Google Cloud Vision", category: "AI / OCR" },
+  { title: "Stripe API", category: "Payments" },
+  { title: "Discord OAuth & API", category: "API" },
+
+  // Cloud & DevOps
   { title: "AWS", category: "Cloud" },
   { title: "Google Cloud Platform", category: "Cloud" },
-  { title: "WordPress", category: "CMS" },
-  
-  // Tools & APIs
-  { title: "Git / Version Control", category: "Tool" },
-  { title: "Discord Interactions API", category: "API" },
-  
+  { title: "GitHub Actions CI/CD", category: "DevOps" },
+  { title: "Linux (RHEL / VPS)", category: "Infra" },
+
   // Certifications
-  { title: "AWS Machine Learning", category: "Certification", link: "https://www.credly.com/badges/3d1f1b15-71c8-45e8-ad2f-2953927c1533/public_url" },
+  { title: "AWS Machine Learning Engineer", category: "Certification", link: "https://www.credly.com/badges/3d1f1b15-71c8-45e8-ad2f-2953927c1533/public_url" },
   { title: "AWS AI Practitioner", category: "Certification", link: "https://www.credly.com/badges/ada2028b-acc6-4b4b-8995-98a751521dae/public_url" },
   { title: "AWS Cloud Practitioner", category: "Certification", link: "https://www.credly.com/badges/009d1c38-8676-40a6-90e6-f53cfa7c8daf/public_url" }
 ];
@@ -101,8 +106,8 @@ const skills = [
 ---
 
 <Layout
-  title="Sasheem Snell - Portfolio"
-  description="Full Stack Web and Mobile Developer focusing on React Native, Cloud logic, and building functional applications."
+  title="Sasheem Snell - Full Stack Software Engineer"
+  description="Full Stack Software Engineer specializing in React, Next.js, TypeScript, Python, and applied AI. Founder of Rho Bots LLC and 3x AWS Certified."
 >
   <Header nav={nav} />
 
